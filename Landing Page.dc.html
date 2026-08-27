@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Karla:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; background: #241733; max-width: 100%; overflow-x: hidden; }
+  a { color: #ffd694; text-decoration: none; }
+  a:hover { color: #ff9d6b; }
+  * { box-sizing: border-box; }
+  @keyframes btnIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes menuIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes railIn {
+    from { opacity: 0; transform: translateX(-26px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+</style>
+</helmet>
+
+<div style="font-family: Karla, Helvetica, sans-serif; color: #f2ecf7; background: #241733; min-height: 100vh;">
+
+  <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+    <nav style="position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px clamp(14px, 3vw, 32px); padding: clamp(14px, 3vw, 22px) clamp(20px, 5vw, 64px); background: rgba(26, 15, 38, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+      <button onClick="{{ goHome }}" style="background: none; border: none; padding: 0; cursor: pointer; color: #ffffff; font-family: Montserrat, Helvetica, sans-serif; font-weight: 600; letter-spacing: 0.18em; font-size: 15px; text-transform: uppercase;">Kristine</button>
+      <sc-if value="{{ navWide }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(16px, 2.6vw, 34px); font-family: Montserrat, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+            <button onClick="{{ n.go }}" style="background: none; border: none; padding: 0 0 4px; cursor: pointer; font-family: Montserrat, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: {{ n.color }}; font-weight: {{ n.weight }}; border-bottom: {{ n.underline }};" style-hover="color: #ffd694;">{{ n.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ navNarrow }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menu" style="display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 10px; background: none; border: none; cursor: pointer;">
+          <span style="display: block; height: 2px; width: 100%; border-radius: 2px; background: #f2ecf7; transition: transform 260ms ease, opacity 200ms ease; transform: {{ barTop }};"></span>
+          <span style="display: block; height: 2px; width: 100%; border-radius: 2px; background: #f2ecf7; transition: opacity 200ms ease; opacity: {{ barMid }};"></span>
+          <span style="display: block; height: 2px; width: 100%; border-radius: 2px; background: #f2ecf7; transition: transform 260ms ease; transform: {{ barBot }};"></span>
+        </button>
+      </sc-if>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: sticky; top: 0; z-index: 49; display: flex; flex-direction: column; gap: 2px; padding: 10px clamp(20px, 5vw, 64px) 18px; background: rgba(26, 15, 38, 0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); animation: menuIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+        <button onClick="{{ n.goClose }}" style="text-align: left; background: none; border: none; padding: 14px 4px; cursor: pointer; font-family: Montserrat, Helvetica, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: {{ n.color }}; font-weight: {{ n.weight }}; border-bottom: 1px solid rgba(255, 255, 255, 0.07);" style-hover="color: #ffd694;">{{ n.label }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <header style="position: relative; min-height: 100vh; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; background: #3a2a55;">
+      <div style="position: absolute; inset: 0; background-image: url('uploads/Hero Img-fb9fdc4a.png'); background-size: cover; background-position: center;"></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 22, 62, 0.55) 0%, rgba(40, 22, 62, 0.22) 34%, rgba(28, 18, 46, 0.4) 68%, rgba(20, 28, 52, 0.5) 100%);"></div>
+
+      <div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: min(84px, 9vh) 24px 0;">
+        <h1 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(34px, 8vw, 66px); font-weight: 800; letter-spacing: 0.1em; margin: 0 0 20px; text-transform: uppercase; text-shadow: 0 2px 26px rgba(30, 14, 46, 0.6);">Welcome</h1>
+        <p style="max-width: 640px; margin: 0 0 40px; font-size: clamp(15px, 2.2vw, 18px); line-height: 1.6; color: #f4ecf6; text-shadow: 0 1px 14px rgba(30, 14, 46, 0.5);">Multidisciplinary Designer with experience spanning UI/UX prototyping, visual graphics, digital content management and event support.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;">
+          <sc-for list="{{ heroButtons }}" as="b" hint-placeholder-count="5">
+            <button onClick="{{ b.go }}" style="font-family: Montserrat, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #ffffff; background: rgba(43, 29, 64, 0.72); border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 999px; padding: 15px 34px; cursor: pointer; opacity: 0; animation: btnIn 620ms cubic-bezier(0.22, 1, 0.36, 1) {{ b.delay }} both; transition: background 260ms ease, border-color 260ms ease, color 260ms ease, box-shadow 320ms ease, letter-spacing 320ms ease;" style-hover="background: #ffd694; border-color: #ffd694; color: #2b1d40; box-shadow: 0 14px 34px rgba(255, 214, 148, 0.32); letter-spacing: 0.24em;">{{ b.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </header>
+  </sc-if>
+
+  <sc-if value="{{ showRail }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; left: 22px; top: 50%; transform: translateY(-50%); z-index: 60; display: flex; flex-direction: column; gap: 10px;">
+      <sc-for list="{{ railItems }}" as="r" hint-placeholder-count="3">
+        <button onClick="{{ r.go }}" style="font-family: Montserrat, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-align: left; padding: 11px 16px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px); color: {{ r.color }}; background: {{ r.bg }}; border: 1px solid {{ r.border }}; opacity: 0; animation: railIn 420ms cubic-bezier(0.22, 1, 0.36, 1) {{ r.delay }} both;" style-hover="border-color: #ffd694;">{{ r.label }}</button>
+      </sc-for>
+      <button onClick="{{ goTop }}" style="opacity: 0; animation: railIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; margin-top: 6px; font-family: Montserrat, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 11px 16px; border-radius: 999px; cursor: pointer; color: #b9a5cb; background: rgba(36, 23, 51, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px);" style-hover="color: #ffd694; border-color: #ffd694;">↑ Top</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isSchool }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #241733;">
+      <section style="padding: clamp(52px, 8vw, 80px) clamp(20px, 5vw, 64px) 48px; text-align: center; background: linear-gradient(180deg, #33214a 0%, #241733 100%);">
+        <div style="max-width: 760px; margin: 0 auto;">
+          <h2 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(27px, 5.2vw, 40px); font-weight: 700; line-height: 1.2; margin: 0 0 18px;">School Projects</h2>
+          <p style="font-size: clamp(15px, 2vw, 17px); line-height: 1.7; color: #c9b8d8; margin: 0 0 36px; text-wrap: pretty;">Key projects from my 3-year diploma at Nanyang Polytechnic. Features a mix of multimedia work, including video production, visual design posters, 3D models and programmed light displays.</p>
+          <div ref="{{ introRef }}" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+            <sc-for list="{{ sectionTabs }}" as="t" hint-placeholder-count="3">
+              <button onClick="{{ t.go }}" style="font-family: Montserrat, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; padding: 14px 30px; border-radius: 999px; cursor: pointer; color: #f2ecf7; background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.35);" style-hover="border-color: #ffd694; color: #ffd694;">{{ t.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding: 8px clamp(20px, 5vw, 64px) clamp(60px, 10vw, 100px); padding-left: {{ contentPadLeft }}; transition: padding-left 380ms cubic-bezier(0.22, 1, 0.36, 1);">
+        <div style="max-width: 1180px; margin: 0 auto;">
+          <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+            <div ref="{{ sec.ref }}" style="scroll-margin-top: 90px; padding-top: 56px;">
+              <h3 data-reveal="1" style="opacity: 0; transform: translate3d(clamp(-24px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(22px, 3.6vw, 30px); font-weight: 700; margin: 0 0 10px;">{{ sec.title }}</h3>
+              <p style="font-size: 16px; line-height: 1.7; color: #b8a5c9; margin: 0 0 8px; max-width: 660px;">{{ sec.blurb }}</p>
+
+              <sc-for list="{{ sec.rows }}" as="row" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: {{ row.dir }}; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(30px, 5vw, 48px) 0; border-top: 1px solid rgba(255, 255, 255, 0.09);">
+                  <div data-reveal="1" style="flex: 1.15 1 330px; min-width: 0; opacity: 0; transform: translate3d(clamp(-38px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
+                    <sc-if value="{{ row.isVideo }}" hint-placeholder-val="{{ false }}">
+                      <video controls preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #33224a; object-fit: cover;">
+                       <source src="{{ row.src }}" type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </sc-if>
+
+                    <sc-if value="{{ row.isEmbed }}" hint-placeholder-val="{{ false }}">
+                      <iframe src="{{ row.src }}" title="{{ row.title }}" allow="autoplay" style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background-color: #33224a;"></iframe>
+                    </sc-if>
+
+                    <sc-if value="{{ row.isImage }}" hint-placeholder-val="{{ false }}">
+                      <div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;" title="Click to view full image">
+                       <a href="{{ row.src }}" target="_blank" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <img src="{{ row.src }}" loading="lazy" decoding="async" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;" alt="{{ row.title }}" />>
+                       </a>
+                      </div>
+                    </sc-if>
+
+                    <sc-if value="{{ row.isCarousel }}" hint-placeholder-val="{{ false }}">
+                      <div>
+                        <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center;">
+                         <a href="{{ row.currentSrc }}" target="_blank" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                           <img src="{{ row.currentSrc }}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;" alt="{{ row.title }}" />
+                         </a>
+                         <button onClick="{{ row.prev }}" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(36, 23, 51, 0.75); color: #ffffff; font-size: 16px; cursor: pointer; z-index: 2;" style-hover="background: #ffd694; color: #2b1d40;">‹</button>
+                         <button onClick="{{ row.next }}" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(36, 23, 51, 0.75); color: #ffffff; font-size: 16px; cursor: pointer; z-index: 2;" style-hover="background: #ffd694; color: #2b1d40;">›</button>
+                       </div>
+                        <div style="display: flex; gap: 8px; justify-content: center; margin-top: 14px;">
+                          <sc-for list="{{ row.dots }}" as="d" hint-placeholder-count="4">
+                            <button onClick="{{ d.go }}" style="width: 9px; height: 9px; padding: 0; border-radius: 50%; border: none; cursor: pointer; background: {{ d.color }};"></button>
+                          </sc-for>
+                        </div>
+                        <div style="text-align: center; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #9a86ad;">{{ row.counter }}</div>
+                      </div>
+                    </sc-if>
+                  </div>
+
+                  <div data-reveal="1" style="flex: 1 1 290px; min-width: 0; opacity: 0; transform: translate3d(min(38px, 3vw), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
+                    <h4 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(19px, 2.8vw, 24px); font-weight: 600; margin: 0 0 14px; line-height: 1.3;">{{ row.title }}</h4>
+                    <p style="font-size: 16px; line-height: 1.75; color: #bfaed0; margin: 0; text-wrap: pretty;">{{ row.body }}</p>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isFreelance }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #1e1329;">
+      <section style="padding: clamp(52px, 8vw, 80px) clamp(20px, 5vw, 64px) 40px; text-align: center; background: linear-gradient(180deg, #33214a 0%, #1e1329 100%);">
+        <div style="max-width: 760px; margin: 0 auto;">
+          <h2 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(27px, 5.2vw, 40px); font-weight: 700; line-height: 1.2; margin: 0 0 18px;">Freelance Work</h2>
+          <p style="font-size: clamp(15px, 2vw, 17px); line-height: 1.7; color: #c9b8d8; margin: 0; text-wrap: pretty;">A showcase of independent freelance work.</p>
+        </div>
+      </section>
+      <section style="padding: 8px clamp(20px, 5vw, 64px) clamp(60px, 10vw, 100px);">
+        <div style="max-width: 1180px; margin: 0 auto;">
+          <sc-for list="{{ freelanceRows }}" as="row" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: {{ row.dir }}; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(30px, 5vw, 48px) 0; border-top: 1px solid rgba(255, 255, 255, 0.09);">
+              <div data-reveal="1" style="flex: 1.15 1 330px; min-width: 0; opacity: 0; transform: translate3d(clamp(-38px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
+                
+                <!-- Single Image Fix -->
+                <sc-if value="{{ row.isImage }}" hint-placeholder-val="{{ false }}">
+                  <div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;" title="Click to view full image">
+                    <a href="{{ row.src }}" target="_blank" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                      <img src="{{ row.src }}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;" alt="{{ row.title }}" />
+                    </a>
+                  </div>
+                </sc-if>
+
+                <!-- Carousel Fix -->
+                <sc-if value="{{ row.isCarousel }}" hint-placeholder-val="{{ false }}">
+                  <div>
+                    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center;">
+                      <a href="{{ row.currentSrc }}" target="_blank" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <img src="{{ row.currentSrc }}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;" alt="{{ row.title }}" />
+                      </a>
+                      <button onClick="{{ row.prev }}" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(36, 23, 51, 0.75); color: #ffffff; font-size: 16px; cursor: pointer; z-index: 2;" style-hover="background: #ffd694; color: #2b1d40;">‹</button>
+                      <button onClick="{{ row.next }}" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(36, 23, 51, 0.75); color: #ffffff; font-size: 16px; cursor: pointer; z-index: 2;" style-hover="background: #ffd694; color: #2b1d40;">›</button>
+                    </div>
+                    <div style="display: flex; gap: 8px; justify-content: center; margin-top: 14px;">
+                      <sc-for list="{{ row.dots }}" as="d" hint-placeholder-count="4">
+                        <button onClick="{{ d.go }}" style="width: 9px; height: 9px; padding: 0; border-radius: 50%; border: none; cursor: pointer; background: {{ d.color }};"></button>
+                      </sc-for>
+                    </div>
+                    <div style="text-align: center; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #9a86ad;">{{ row.counter }}</div>
+                  </div>
+                </sc-if>
+
+              </div>
+              <div data-reveal="1" style="flex: 1 1 290px; min-width: 0; opacity: 0; transform: translate3d(min(38px, 3vw), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
+                <h4 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(19px, 2.8vw, 24px); font-weight: 600; margin: 0 0 14px; line-height: 1.3;">{{ row.title }}</h4>
+                <p style="font-size: 16px; line-height: 1.75; color: #bfaed0; margin: 0; text-wrap: pretty;">{{ row.body }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isInternship }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #241733;">
+      <section style="padding: clamp(52px, 8vw, 80px) clamp(20px, 5vw, 64px) 40px; text-align: center; background: linear-gradient(180deg, #33214a 0%, #241733 100%);">
+        <div style="max-width: 760px; margin: 0 auto;">
+          <h2 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(27px, 5.2vw, 40px); font-weight: 700; line-height: 1.2; margin: 0 0 18px;">Internship</h2>
+          <p style="font-size: clamp(15px, 2vw, 17px); line-height: 1.7; color: #c9b8d8; margin: 0; text-wrap: pretty;">Projects and contributions from my internship at NCS.</p>
+        </div>
+      </section>
+      <section style="padding: 8px clamp(20px, 5vw, 64px) clamp(60px, 10vw, 100px);">
+        <div style="max-width: 900px; margin: 0 auto;">
+          <sc-for list="{{ internshipRows }}" as="row" hint-placeholder-count="6">
+            <div data-reveal="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 3vw, 48px); align-items: start; padding: 38px 0; border-top: 1px solid rgba(255, 255, 255, 0.09); opacity: 0; transform: translate3d(clamp(-30px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
+              <h4 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(18px, 2.6vw, 22px); font-weight: 600; margin: 0; line-height: 1.3;">{{ row.title }}</h4>
+              <p style="font-size: 16px; line-height: 1.75; color: #bfaed0; margin: 0; text-wrap: pretty;">{{ row.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #1e1329;">
+      <section style="padding: clamp(52px, 8vw, 80px) clamp(20px, 5vw, 64px) 40px; text-align: center; background: linear-gradient(180deg, #33214a 0%, #1e1329 100%);">
+        <div style="max-width: 760px; margin: 0 auto;">
+          <h2 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(27px, 5.2vw, 40px); font-weight: 700; line-height: 1.2; margin: 0 0 18px;">Work Experience</h2>
+          <p style="font-size: clamp(15px, 2vw, 17px); line-height: 1.7; color: #c9b8d8; margin: 0; text-wrap: pretty;">A collection of professional work spanning digital design, event collateral and multimedia production.</p>
+        </div>
+      </section>
+      <section style="padding: 8px clamp(20px, 5vw, 64px) clamp(60px, 10vw, 100px);">
+        <div style="max-width: 1180px; margin: 0 auto;">
+          <sc-for list="{{ workRows }}" as="row" hint-placeholder-count="5">
+            <div style="display: flex; flex-direction: {{ row.dir }}; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(30px, 5vw, 48px) 0; border-top: 1px solid rgba(255, 255, 255, 0.09);">
+              <sc-if value="{{ row.hasMedia }}" hint-placeholder-val="{{ true }}">
+                <div data-reveal="1" style="flex: 1.15 1 330px; min-width: 0; opacity: 0; transform: translate3d(clamp(-38px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
+                  <div>
+                    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center;">
+                      
+                      <!-- Video Row Check -->
+                      <sc-if value="{{ row.isVideoCarousel && !row.isDriveVideo }}" hint-placeholder-val="{{ false }}">
+                        <video key="{{ row.currentSrc }}" src="{{ row.currentSrc }}" controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                      </sc-if>
+
+                      <sc-if value="{{ row.isDriveVideo }}" hint-placeholder-val="{{ false }}">
+                        <iframe src="{{ row.currentSrc }}" title="{{ row.title }}" allow="autoplay" style="width: 100%; height: 100%; border: 0;"></iframe>
+                      </sc-if>
+
+                      <!-- Image Carousel Check -->
+                      <sc-if value="{{ row.isCarousel }}" hint-placeholder-val="{{ false }}">
+                        <sc-if value="{{ !row.isVideoCarousel && !row.isDriveVideo }}" hint-placeholder-val="{{ false }}">
+                          <a href="{{ row.currentSrc }}" target="_blank" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <img src="{{ row.currentSrc }}" loading="lazy" decoding="async" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;" alt="{{ row.title }}" />
+                          </a>
+                        </sc-if>
+                      </sc-if>
+
+                      <!-- Controls -->
+                      <button onClick="{{ row.prev }}" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(36, 23, 51, 0.75); color: #ffffff; font-size: 16px; cursor: pointer; z-index: 2;" style-hover="background: #ffd694; color: #2b1d40;">‹</button>
+                      <button onClick="{{ row.next }}" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(36, 23, 51, 0.75); color: #ffffff; font-size: 16px; cursor: pointer; z-index: 2;" style-hover="background: #ffd694; color: #2b1d40;">›</button>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; justify-content: center; margin-top: 14px;">
+                      <sc-for list="{{ row.dots }}" as="d" hint-placeholder-count="4">
+                        <button onClick="{{ d.go }}" style="width: 9px; height: 9px; padding: 0; border-radius: 50%; border: none; cursor: pointer; background: {{ d.color }};"></button>
+                      </sc-for>
+                    </div>
+                    <div style="text-align: center; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #9a86ad;">{{ row.counter }}</div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <div data-reveal="1" style="flex: 1 1 290px; min-width: 0; opacity: 0; transform: translate3d(min(38px, 3vw), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
+                <h4 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(19px, 2.8vw, 24px); font-weight: 600; margin: 0 0 14px; line-height: 1.3;">{{ row.title }}</h4>
+                <p style="font-size: 16px; line-height: 1.75; color: #bfaed0; margin: 0; text-wrap: pretty;">{{ row.body }}<sc-if value="{{ row.link }}" hint-placeholder-val="{{ false }}"> <a href="{{ row.link }}" target="_blank" rel="noopener noreferrer" style="color: #ffd694; font-weight: 700;">here</a></sc-if></p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isAboutMe }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <section style="padding: clamp(64px, 10vw, 110px) clamp(20px, 5vw, 64px) 70px; background: linear-gradient(180deg, #241733 0%, #3a2550 100%); text-align: center;">
+        <div style="max-width: 720px; margin: 0 auto;">
+          <h2 style="font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(27px, 5.2vw, 40px); font-weight: 700; margin: 0 0 20px;">About Me</h2>
+          <p style="font-size: clamp(15px, 2vw, 17px); line-height: 1.75; color: #d8c9e2; margin: 0 0 34px;">I'm Kristine, a designer with 5 years of hands-on experience across UI/UX, visual design, video creation and event support. Always keen on bringing creative ideas to life.</p>
+          <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+            <button style="font-family: Montserrat, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; padding: 15px 34px; border-radius: 999px; border: none; background: #ffd694; color: #2b1d40; font-weight: 700; cursor: pointer;" style-hover="background: #ff9d6b;">Download Resume</button>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(60px, 10vw, 100px); background: linear-gradient(180deg, #3a2550 0%, #241733 100%);">
+        <div style="max-width: 1180px; margin: 0 auto;">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 20px;">
+            <div>
+              <h3 data-reveal="1" style="opacity: 0; transform: translate3d(clamp(-24px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); font-family: Montserrat, Helvetica, sans-serif; font-size: clamp(21px, 3.2vw, 26px); font-weight: 700; margin: 0 0 8px;">Drop by my room</h3>
+              <p style="font-size: 15px; line-height: 1.7; color: #bfaed0; margin: 0; max-width: 520px;">{{ roomHint }}</p>
+            </div>
+            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #ffd694;">Little snippets into my life :]</div>
+          </div>
+          <x-import component-from-global-scope="iso-room" from="./room3d.js" autorotate="" style="display: block; width: 100%; height: clamp(340px, 60vh, 620px);" hint-size="100%,60vh"></x-import>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showFooter }}" hint-placeholder-val="{{ false }}">
+  <footer style="background: #170d21; padding: 40px clamp(20px, 5vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+    <span style="font-family: Montserrat, Helvetica, sans-serif; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;">Company Name</span>
+    <div style="display: flex; gap: 26px; font-size: 13px;">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+        <button onClick="{{ n.go }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: Karla, sans-serif; font-size: 13px; color: #a992bd;" style-hover="color: #ffd694;">{{ n.label }}</button>
+      </sc-for>
+    </div>
+    <div style="font-size: 13px; color: #7f6a94;">© 2026 Kristine.</div>
+  </footer>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ffd694&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#ffd694&quot;,&quot;#ff9d6b&quot;,&quot;#f2a3c7&quot;,&quot;#9fd8c8&quot;]}}">
+class Component extends DCLogic {
+  state = { page: "home", slides: {}, showRail: false, activeSection: "s1", menuOpen: false, narrow: typeof navigator !== "undefined" && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) };
+  secRefs = { s1: React.createRef(), s2: React.createRef(), s3: React.createRef() };
+  introRef = React.createRef();
+  rootRef = React.createRef();
+
+  componentDidUpdate() {
+    if (this.scan) requestAnimationFrame(() => this.scan());
+    const lock = this.state.page === "home" && !this.state.narrow ? "hidden" : "";
+    document.body.style.overflow = lock;
+    document.documentElement.style.overflow = lock;
+  }
+
+  componentDidMount() {
+    this.componentDidUpdate();
+    this.onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const intro = this.introRef.current;
+      const showRail = !!intro && intro.getBoundingClientRect().bottom <= 0;
+      let active = "s1";
+      ["s1", "s2", "s3"].forEach(id => {
+        const el = this.secRefs[id].current;
+        if (el && el.getBoundingClientRect().top <= 160) active = id;
+      });
+      if (showRail !== this.state.showRail || active !== this.state.activeSection) {
+        this.setState({ showRail, activeSection: active });
+      }
+      this._y = y;
+      if (this.io) {
+        document.querySelectorAll("[data-reveal]").forEach(el => {
+          if (el.style.opacity === "1") return;
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight) {
+            el.style.opacity = "1";
+            el.style.transform = "translate3d(0, 0, 0)";
+            this.io.unobserve(el);
+          }
+        });
+      }
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    document.addEventListener("scroll", this.onScroll, { passive: true });
+    document.body.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onResize = () => {
+      const narrow = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      if (narrow !== this.state.narrow) this.setState({ narrow, menuOpen: false });
+    };
+    window.addEventListener("resize", this.onResize);
+    this.onResize();
+
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.io = (reduce || typeof IntersectionObserver === "undefined") ? null : new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        el.style.opacity = "1";
+        el.style.transform = "translate3d(0, 0, 0)";
+        this.io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+    const show = el => {
+      el.style.opacity = "1";
+      el.style.transform = "translate3d(0, 0, 0)";
+    };
+    this.scan = () => {
+      document.querySelectorAll("[data-reveal]").forEach((el, i) => {
+        if (el.dataset.revealed) return;
+        el.dataset.revealed = "1";
+        el.style.transitionDelay = ((i % 3) * 90) + "ms";
+        if (!this.io) { show(el); return; }
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight) show(el);
+        else this.io.observe(el);
+      });
+    };
+    this.scan();
+    this.mo = new MutationObserver(() => requestAnimationFrame(() => this.scan()));
+    this.mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("resize", this.onResize);
+    if (this.io) this.io.disconnect();
+    if (this.mo) this.mo.disconnect();
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
+    window.removeEventListener("scroll", this.onScroll);
+    document.removeEventListener("scroll", this.onScroll);
+    document.body.removeEventListener("scroll", this.onScroll);
+  }
+
+  scrollToY(target) {
+    const start = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    const t0 = performance.now();
+    const dur = 480;
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const y = start + (target - start) * e;
+      window.scrollTo(0, y);
+      document.documentElement.scrollTop = y;
+      document.body.scrollTop = y;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  go(page) {
+    this.setState({ page }, () => {
+      window.scrollTo(0, 0);
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+      if (this.onScroll) requestAnimationFrame(this.onScroll);
+    });
+  }
+
+  jumpTo(id) {
+    const el = this.secRefs[id].current;
+    if (!el) return;
+    const start = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    this.scrollToY(Math.max(0, el.getBoundingClientRect().top + start - 80));
+  }
+
+  step(cid, delta, len) {
+    this.setState(s => {
+      const cur = s.slides[cid] || 0;
+      return { slides: { ...s.slides, [cid]: (cur + delta + len) % len } };
+    });
+  }
+
+  setSlide(cid, i) {
+    this.setState(s => ({ slides: { ...s.slides, [cid]: i } }));
+  }
+
+  buildRow(r, i) {
+    const accent = this.props.accentColor ?? "#ffd694";
+    const dir = i % 2 === 0 ? "row" : "row-reverse";
+    if (r.kind !== "carousel") {
+      const isDriveVideo = r.kind === "video" && (r.src || "").includes("drive.google.com");
+      return {
+        ...r,
+        dir,
+        src: r.src || "",
+        isVideo: r.kind === "video" && !isDriveVideo,
+        isEmbed: r.kind === "embed" || isDriveVideo,
+        isImage: r.kind === "image",
+        isCarousel: false,
+        slotLabel: r.kind === "video" ? "video slot — drop MP4 here" : "image slot — drop JPG/PNG here"
+      };
+    }
+    const len = r.count;
+    const idx = this.state.slides[r.cid] || 0;
+    return {
+      ...r,
+      dir,
+      isVideo: false,
+      isImage: false,
+      isCarousel: true,
+      currentSrc: r.images ? r.images[idx] : "",
+      slideLabel: `carousel slot ${idx + 1} — drop image here (add as many as you like)`,
+      counter: `${idx + 1} / ${len} images`,
+      prev: () => this.step(r.cid, -1, len),
+      next: () => this.step(r.cid, 1, len),
+      dots: Array.from({ length: len }, (_, k) => ({
+        go: () => this.setSlide(r.cid, k),
+        color: k === idx ? accent : "rgba(255,255,255,0.28)"
+      }))
+    };
+  }
+
+  renderVals() {
+    const page = this.state.page;
+    const accent = this.props.accentColor ?? "#ffd694";
+    const img = (seed, w, h) => `url('https://picsum.photos/seed/${seed}/${w}/${h}')`;
+    const lorem = "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.";
+
+    const pages = [
+      { id: "home", label: "Home" },
+      { id: "work", label: "Work" },
+      { id: "freelance", label: "Freelance" },
+      { id: "internship", label: "Internship" },
+      { id: "school", label: "School" },
+      { id: "aboutme", label: "About Me" }
+    ];
+    const navItems = pages.map(p => ({
+      label: p.label,
+      go: () => this.go(p.id),
+      goClose: () => { this.setState({ menuOpen: false }); this.go(p.id); },
+      color: page === p.id ? "#ffffff" : "#d7c8e2",
+      weight: page === p.id ? 700 : 400,
+      underline: page === p.id ? `2px solid ${accent}` : "2px solid transparent"
+    }));
+
+    const defs = [
+      {
+        id: "s1",
+        tab: "Year 1",
+        title: "Year 1",
+        rows: [
+          { kind: "embed", title: "Travelogue",
+          body: "One of my first projects where i developed an immersive video travelogue and interactive digital screen display. When I was getting the footages, I didn't have a plan yet, so I could only gather as much content and piece them together afterwards.",
+          src: "https://drive.google.com/file/d/18Kj9q344dDqsgrl_j5gDJ0ZV9a3YXiG3/preview" },
+
+          { kind: "image", title: "Digital Screen Display",
+          body: "Designed an illustrative digital screen showcasing iconic Paris landmarks. Focused on bold vector styling and clear visual hierarchy to ensure instant visual recognition for public viewers.",
+          src: "uploads/Paris.webp" },
+
+          { kind: "carousel", cid: "s1c", count: 2, title: "Styleguide",
+          body: "Authored a complete design system and visual style guide from scratch for front-end web development. Defined core color palettes, typography specs, and component layouts prior to HTML/CSS implementation.",
+          images: [
+            "uploads/styleguide1.webp",
+            "uploads/styleguide2.webp",] },
+          
+          { kind: "image", title: "Mascot Concept",
+          body: "Created complete orthographic views for a mascot concept. Blended some items from the games I play like Soccer Spirits and Love Nikki to create my final mascot.",
+          src: "uploads/mascot.webp" },
+
+          { kind: "image", title: "Product Poster Design",
+          body: "Designed promotional poster graphics for a candy dispenser product my group made. Stylized visual assets with vibrant vector treatments and playful character art to align with a carnival theme.",
+          src: "uploads/carnival.webp" }
+        ]
+      },
+      {
+        id: "s2",
+        tab: "Year 2",
+        title: "Year 2",
+        rows: [
+          { kind: "carousel", cid: "s2c", count: 20, title: "Photo Essay",
+          body: "Developed a photography series themed Encounter With Nature, balancing close-up botanical studies with candid shots of local wildlife to showcase both common and elusive natural species.",
+          images: [
+            "uploads/photoessay1.webp",
+            "uploads/photoessay2.webp",
+            "uploads/photoessay3.webp",
+            "uploads/photoessay4.webp",
+            "uploads/photoessay5.webp",
+            "uploads/photoessay6.webp",
+            "uploads/photoessay7.webp",
+            "uploads/photoessay8.webp",
+            "uploads/photoessay9.webp",
+            "uploads/photoessay10.webp",
+            "uploads/photoessay11.webp",
+            "uploads/photoessay12.webp",
+            "uploads/photoessay13.webp",
+            "uploads/photoessay14.webp",
+            "uploads/photoessay15.webp",
+            "uploads/photoessay16.webp",
+            "uploads/photoessay17.webp",
+            "uploads/photoessay18.webp",
+            "uploads/photoessay19.webp",
+            "uploads/photoessay20.webp" 
+          ] },
+
+          { kind: "image", title: "Web Design & Development",
+          body: "Designed high-fidelity screen mockups in Photoshop and translated them into clean, responsive HTML/CSS code for a assigned Chan Brothers Travel campaign redesign.",
+          src: "uploads/chanbros.webp" },
+        ]
+      },
+      {
+        id: "s3",
+        tab: "Year 3",
+        title: "Year 3",
+        rows: [
+          { kind: "video", title: "3D Camera & Motion Graphics",
+          body: "A 3D motion study directing custom materials, dynamic lighting, and cinematic camera tracking to showcase a chess piece in motion.",
+          src: "https://drive.google.com/file/d/1jfNHLdSozzUbqnVf_pJ2noPo0y9mQplP/preview" },
+
+          { kind: "video", title: "Motion Graphics for Advanced Multimedia Authoring & Productions",
+          body: "Produced a 1:30 opening sequence formatted to standard TV-anime broadcast length. Combined stock media with custom 3D elements, drawing visual inspiration from the stylistic sequences of K Project.",
+          src: "https://drive.google.com/file/d/1-_D49UBUO79X3I9OZ-jJS6EVekmAJv72/preview" },
+          
+          { kind: "video", title: "Audio Visual System Lightshow",
+          body: "Programmed a complete virtual lighting performance using Avolites Titan. Designed custom timecoded lighting cues and color shifts to match specific vocal phrasing and thematic narrative beats.",
+          src: "https://drive.google.com/file/d/1qqaQcDx3x_EDnCrLVaknM2uCfxeFZvpV/preview" },
+
+          { kind: "carousel", cid: "s3c", count: 11, title: "Public Health Media & Campaign Graphics",
+          body: "Developed a collection of COVID-19 informational collateral, including posters and print brochures, incorporating illustrated character assets from Icons8 to make public health messaging clear and approachable.",
+          images: [
+            "uploads/covid1.webp",
+            "uploads/covid2.webp",
+            "uploads/covid3.webp",
+            "uploads/covid4.webp",
+            "uploads/covid5.webp",
+            "uploads/covid6.webp",
+            "uploads/covid7.webp",
+            "uploads/covid8.webp",
+            "uploads/covid9.webp",
+            "uploads/covid10.webp",
+            "uploads/covid11.webp"
+          ] }
+        ]
+      }
+    ];
+
+    let rowIndex = 0;
+    const sections = defs.map(d => ({
+      ref: this.secRefs[d.id],
+      title: d.title,
+      blurb: d.blurb,
+      rows: d.rows.map(r => this.buildRow(r, rowIndex++))
+    }));
+
+    return {
+      isHome: page === "home",
+      isSchool: page === "school",
+      isFreelance: page === "freelance",
+      isInternship: page === "internship",
+      isWork: page === "work",
+      isAboutMe: page === "aboutme",
+      showNav: page !== "home",
+      goHome: () => this.go("home"),
+      showFooter: page !== "home",
+      freelanceRows: [
+        { kind: "image", title: "Book Cover Design",
+        body: "Executed full cover design and layout for Paradigms Powering China’s Rise: A Historical Perspective authored by Belal Ehsan Baaquie. Composited multiple stock image elements in Photoshop to fulfill specific client requirements and visual concepts.",
+        src: "uploads/bookcover.webp" },
+
+        { kind: "carousel", cid: "svc1", count: 3, title: "Geylang Serai Event Collateral (Rainbow Works)",
+        body: "Designed large-format event banners and promotional posters for Rainbow Works for the Geylang Serai event.",
+        images: [
+          "uploads/rainbow1.webp",
+          "uploads/rainbow2.webp",
+          "uploads/rainbow3.webp"
+        ] },
+
+        { kind: "carousel", cid: "svc2", count: 3, title: "Fooditude", body: "Crafted promotional banners and event posters for Fooditude at Christmas Wonderland, along with custom Photoshop digital asset creation for Geylang Serai marketing materials.",
+        images: [
+          "uploads/fooditude1.webp",
+          "uploads/fooditude2.webp",
+          "uploads/fooditude3.webp"
+        ] }
+      ].map((r, i) => this.buildRow(r, i)),
+      workRows: [
+        { kind: "text", title: "UI/UX Design & Website Administration",
+        body: "Prototyped data visualization features in Figma for data.helixtap.com (now smartkarma.com/helixtap) and independently maintained web pages using WordPress. data.helixtap early version figma ",
+        link: "https://www.figma.com/proto/xKE7PZV0OamWaWfLOPAnvE/Helixtap-Data?node-id=2663-7901&p=f&viewport=181%2C98%2C0.02&t=zCawejVgrY7oKIMC-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2663%3A7901&show-proto-sidebar=1&page-id=277%3A4110" },
+
+        { kind: "carousel", cid: "bl1", count: 8, title: "Social & Event Graphic Design",
+        body: "A curated selection of digital and print marketing collateral created for festivals and events using Figma and Canva, combining bold visual concepts with clear campaign messaging across multi-platform layouts.",
+        images: [
+          "uploads/sm1.webp",
+          "uploads/sm2.webp",
+          "uploads/sm3.webp",
+          "uploads/sm4.webp",
+          "uploads/graphic1.webp",
+          "uploads/graphic2.webp",
+          "uploads/graphic3.webp",
+          "uploads/graphic4.webp"
+        ] },
+
+        { kind: "carousel", cid: "bl2", count: 5, media: "video", title: "Marketing & Social Video Content",
+        body: "Engaging visual assets spanning AI video ads, product feature highlights, and high-converting social content. Produced leveraging Envato and Canva for seamless execution, motion graphics, and rich visuals.",
+        images: [
+          "uploads/Ai-ad.mp4",
+          "uploads/SHFE-x-JPX-RSS3-Futures.mp4",
+          "uploads/Helixtap-Showcase.mp4",
+          "https://drive.google.com/file/d/18Qfkdsz8Q6rR9JSmxpr3lDWxiTDLxZBd/preview",
+          "uploads/SK-App-Showcase.mp4"
+        ] },
+
+        { kind: "carousel", cid: "bl3", count: 10, title: "Event Visuals",
+        body: "A collection of visual collateral crafted for in-person gatherings and virtual sessions—from promotional banners to event graphics.",
+        images: [
+          "uploads/Rubber-Summit-Speakers.webp",
+          "uploads/2026-Rubber-Summit.webp",
+          "uploads/Farah-profile.webp",
+          "uploads/JPX-Roundtable.webp",
+          "uploads/2026-JPX-Rubber.webp",
+          "uploads/2023-JPX-Webinar.webp",
+          "uploads/Gapkindo-2023.webp",
+          "uploads/2023-Rubber-Event.webp",
+          "uploads/HT-Rubber-Meet.webp",
+          "uploads/2023-Rubber-Networking.webp"
+        ]
+       }
+
+      ].map((r, i) => {
+        const built = r.kind === "text" ? { ...r, dir: i % 2 === 0 ? "row" : "row-reverse" } : this.buildRow(r, i);
+        const isVideo = r.media === "video";
+        return {
+          ...built,
+          hasMedia: r.kind !== "text",
+          isVideoCarousel: isVideo,
+          isDriveVideo: isVideo && (built.currentSrc || "").includes("drive.google.com"),
+          slideLabel: r.kind === "text" ? "" : isVideo
+            ? `video slot ${(this.state.slides[r.cid] || 0) + 1} — drop MP4 here (add as many as you like)`
+            : built.slideLabel,
+          counter: r.kind === "text" ? "" : isVideo
+            ? `${(this.state.slides[r.cid] || 0) + 1} / ${r.count} videos`
+            : built.counter
+        };
+      }),
+      internshipRows: [
+        { title: "Syariah Court Web Development & Asset Cleaning", body: "Translated static visual mockups into clean, responsive HTML pages using existing framework templates. Maintained code quality during secondary revision cycles and used Adobe Photoshop to refine graphic assets, including removing drop shadows from official high-resolution logos." },
+        { title: "Newsletter for NSAD", body: "Collaborated with a co-intern to design a publication newsletter for NSAD. Executed an end-to-end workflow starting with layout research and wireframe sketching, followed by establishing a cohesive color palette and building final vector layouts in Adobe Illustrator." },
+        { title: "Cross-Platform QA & Browser Testing", body: "Executed systematic Quality Assurance (QA) testing across three desktop browsers and one mobile view. Followed structured test cases to evaluate website functionality, recorded video walkthroughs of user flows and logged defects and layout discrepancies." },
+        { title: "Icons for ICA", body: "Redesigned three existing interface icons and created two new custom vector graphics for digital death certificate services. Standardized geometric alignments, updated color palettes and built cohesive visual elements in Adobe Illustrator based on design system guidelines." },
+        { title: "UX Scrubbing for SPF", body: "Conducted a UX scrubbing audit across key sections of the Singapore Police Force (SPF) portal. Documented interactive user journeys and form flows via visual captures while identifying usability friction points, functional bugs and UI inconsistencies." },
+        { title: "MOE Digital Form & Graphic Production", body: "Produced seven sets of digital documentation graphics for the Ministry of Education (MOE). Vectorized PDF form elements using Adobe Illustrator and created detailed UI spec sheets with explicit layout dimensions using Adobe XD." }
+      ],
+      navItems,
+      roomHint: this.state.narrow
+        ? "Tap an object to open it. Drag to orbit, pinch to zoom."
+        : "Drag to orbit, scroll to zoom, shift-drag to pan.",
+      navWide: !this.state.narrow,
+      navNarrow: this.state.narrow,
+      menuOpen: this.state.narrow && this.state.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      barTop: this.state.menuOpen ? "translateY(7px) rotate(45deg)" : "none",
+      barMid: this.state.menuOpen ? "0" : "1",
+      barBot: this.state.menuOpen ? "translateY(-7px) rotate(-45deg)" : "none",
+      heroButtons: pages.filter(p => p.id !== "home").map((p, i) => ({
+        label: p.label, go: () => this.go(p.id),
+        delay: (120 + i * 90) + "ms"
+      })),
+
+      sectionTabs: defs.map(d => ({ label: d.tab, go: () => this.jumpTo(d.id) })),
+      introRef: this.introRef,
+      rootRef: this.rootRef,
+      contentPadLeft: page === "school" && this.state.showRail && !this.state.narrow ? "236px" : "clamp(20px, 5vw, 64px)",
+      showRail: page === "school" && this.state.showRail && !this.state.narrow,
+      railItems: defs.map((d, i) => ({
+        label: d.tab,
+        go: () => this.jumpTo(d.id),
+        delay: `${i * 70}ms`,
+        color: this.state.activeSection === d.id ? "#2b1d40" : "#e8dcf2",
+        bg: this.state.activeSection === d.id ? accent : "rgba(36, 23, 51, 0.85)",
+        border: this.state.activeSection === d.id ? accent : "rgba(255,255,255,0.22)"
+      })),
+      goTop: () => this.scrollToY(0),
+      sections,
+
+      services: [
+        { title: "Lorem Ipsum", body: "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat." },
+        { title: "Dolor Sit Amet", body: "Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id quod." },
+        { title: "Consectetuer", body: "Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis." }
+      ],
+      team: [
+        { name: "Placeholder One", role: "Lorem Lead", bg: img("team1", 600, 600) },
+        { name: "Placeholder Two", role: "Ipsum Design", bg: img("team2", 600, 600) },
+        { name: "Placeholder Three", role: "Dolor Dev", bg: img("team3", 600, 600) },
+        { name: "Placeholder Four", role: "Amet Ops", bg: img("team4", 600, 600) }
+      ],
+      posts: [
+        { date: "Jan 12, 2026", title: "Lorem ipsum dolor sit amet consectetuer", bg: img("post1", 800, 500) },
+        { date: "Feb 03, 2026", title: "Sed diam nonummy nibh euismod tincidunt", bg: img("post2", 800, 500) },
+        { date: "Mar 24, 2026", title: "Ut laoreet dolore magna aliquam erat", bg: img("post3", 800, 500) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
