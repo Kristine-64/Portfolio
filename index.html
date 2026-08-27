@@ -113,14 +113,14 @@
                 <div style="display: flex; flex-direction: {{ row.dir }}; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(30px, 5vw, 48px) 0; border-top: 1px solid rgba(255, 255, 255, 0.09);">
                   <div data-reveal="1" style="flex: 1.15 1 330px; min-width: 0; opacity: 0; transform: translate3d(clamp(-38px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
                     <sc-if value="{{ row.isVideo }}" hint-placeholder-val="{{ false }}">
-                      <video controls preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #33224a; object-fit: cover;">
+                      <video controls playsinline webkit-playsinline preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #33224a; object-fit: cover;">
                        <source src="{{ row.src }}" type="video/mp4" />
                         Your browser does not support the video tag.
                       </video>
                     </sc-if>
 
                     <sc-if value="{{ row.isEmbed }}" hint-placeholder-val="{{ false }}">
-                      <iframe src="{{ row.src }}" title="{{ row.title }}" allow="autoplay" style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background-color: #33224a;"></iframe>
+                      <iframe src="{{ row.src }}" title="{{ row.title }}" allow="autoplay; fullscreen" allowfullscreen style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background-color: #33224a;"></iframe>
                     </sc-if>
 
                     <sc-if value="{{ row.isImage }}" hint-placeholder-val="{{ false }}">
@@ -256,21 +256,19 @@
                     <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center;">
                       
                       <!-- Video Row Check -->
-                      <sc-if value="{{ row.isVideoCarousel && !row.isDriveVideo }}" hint-placeholder-val="{{ false }}">
-                        <video key="{{ row.currentSrc }}" src="{{ row.currentSrc }}" controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                      <sc-if value="{{ row.isPlayableVideo }}" hint-placeholder-val="{{ false }}">
+                        <video key="{{ row.currentSrc }}" src="{{ row.currentSrc }}" controls playsinline webkit-playsinline preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;"></video>
                       </sc-if>
 
                       <sc-if value="{{ row.isDriveVideo }}" hint-placeholder-val="{{ false }}">
-                        <iframe src="{{ row.currentSrc }}" title="{{ row.title }}" allow="autoplay" style="width: 100%; height: 100%; border: 0;"></iframe>
+                        <iframe src="{{ row.currentSrc }}" title="{{ row.title }}" allow="autoplay; fullscreen" allowfullscreen style="width: 100%; aspect-ratio: 16 / 9; border: 0;"></iframe>
                       </sc-if>
 
                       <!-- Image Carousel Check -->
-                      <sc-if value="{{ row.isCarousel }}" hint-placeholder-val="{{ false }}">
-                        <sc-if value="{{ !row.isVideoCarousel && !row.isDriveVideo }}" hint-placeholder-val="{{ false }}">
-                          <a href="{{ row.currentSrc }}" target="_blank" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
-                            <img src="{{ row.currentSrc }}" loading="lazy" decoding="async" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;" alt="{{ row.title }}" />
-                          </a>
-                        </sc-if>
+                      <sc-if value="{{ row.isImageCarousel }}" hint-placeholder-val="{{ false }}">
+                        <a href="{{ row.currentSrc }}" target="_blank" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                          <img src="{{ row.currentSrc }}" loading="lazy" decoding="async" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;" alt="{{ row.title }}" />
+                        </a>
                       </sc-if>
 
                       <!-- Controls -->
@@ -726,6 +724,8 @@ class Component extends DCLogic {
           hasMedia: r.kind !== "text",
           isVideoCarousel: isVideo,
           isDriveVideo: isVideo && (built.currentSrc || "").includes("drive.google.com"),
+          isPlayableVideo: isVideo && !(built.currentSrc || "").includes("drive.google.com"),
+          isImageCarousel: !isVideo,
           slideLabel: r.kind === "text" ? "" : isVideo
             ? `video slot ${(this.state.slides[r.cid] || 0) + 1} — drop MP4 here (add as many as you like)`
             : built.slideLabel,
