@@ -660,7 +660,7 @@
         "Photo Gallery": () => {
           const shots = [["Hakone", "uploads/Hakone.jpg", -5], ["Ginzan Onsen", "uploads/Ginzan-Onsen.jpg", 3.5],
             ["Disney Cruise", "uploads/Disney-Cruise.jpg", -2], ["Shirakawago", "uploads/Shirakawago.jpg", 4.5],
-            ["ZZJ", "uploads/ZZJ.jpg", -3.5], ["Tianmen Mountain", "uploads/Tianmen-Mountain.jpg", 2.5],
+            ["Zhang Jia Jie", "uploads/ZZJ.jpg", -3.5], ["Tianmen Mountain", "uploads/Tianmen-Mountain.jpg", 2.5],
             ["72 Qilou", "uploads/72-Qilou.jpg", -4], ["Furong Town", "uploads/Furong-Town.jpg", 3],
             ["Kawagoe Fukuroya", "uploads/Kawagoe-Fukuroya.jpg", -2.5]];
           return '<div data-deck class="iso-deck">' + shots.map(([cap, seed, rot]) =>
