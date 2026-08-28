@@ -113,14 +113,14 @@
                 <div style="display: flex; flex-direction: {{ row.dir }}; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(30px, 5vw, 48px) 0; border-top: 1px solid rgba(255, 255, 255, 0.09);">
                   <div data-reveal="1" style="flex: 1.15 1 330px; min-width: 0; opacity: 0; transform: translate3d(clamp(-38px, -3vw, 0px), 16px, 0); transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1); ">
                     <sc-if value="{{ row.isVideo }}" hint-placeholder-val="{{ false }}">
-                      <video controls playsinline webkit-playsinline preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #33224a; object-fit: cover;">
+                      <video controls playsinline webkit-playsinline preload="metadata" style="display: block; width: 100%; min-height: 1px; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #33224a; object-fit: contain;">
                        <source src="{{ row.src }}" type="video/mp4" />
                         Your browser does not support the video tag.
                       </video>
                     </sc-if>
 
                     <sc-if value="{{ row.isEmbed }}" hint-placeholder-val="{{ false }}">
-                      <iframe src="{{ row.src }}" title="{{ row.title }}" allow="autoplay; fullscreen" allowfullscreen style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background-color: #33224a;"></iframe>
+                      <iframe src="{{ row.src }}" title="{{ row.title }}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display: block; width: 100%; min-height: 1px; aspect-ratio: 16 / 9; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background-color: #33224a;"></iframe>
                     </sc-if>
 
                     <sc-if value="{{ row.isImage }}" hint-placeholder-val="{{ false }}">
@@ -257,11 +257,11 @@
                       
                       <!-- Video Row Check -->
                       <sc-if value="{{ row.isPlayableVideo }}" hint-placeholder-val="{{ false }}">
-                        <video key="{{ row.currentSrc }}" src="{{ row.currentSrc }}" controls playsinline webkit-playsinline preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;"></video>
+                        <video key="{{ row.currentSrc }}" src="{{ row.currentSrc }}" controls playsinline webkit-playsinline preload="metadata" style="display: block; width: 100%; min-height: 1px; aspect-ratio: 16 / 9; object-fit: contain;"></video>
                       </sc-if>
 
                       <sc-if value="{{ row.isDriveVideo }}" hint-placeholder-val="{{ false }}">
-                        <iframe src="{{ row.currentSrc }}" title="{{ row.title }}" allow="autoplay; fullscreen" allowfullscreen style="width: 100%; aspect-ratio: 16 / 9; border: 0;"></iframe>
+                        <iframe src="{{ row.currentSrc }}" title="{{ row.title }}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display: block; width: 100%; min-height: 1px; aspect-ratio: 16 / 9; border: 0;"></iframe>
                       </sc-if>
 
                       <!-- Image Carousel Check -->
@@ -693,11 +693,11 @@ class Component extends DCLogic {
         { kind: "carousel", cid: "bl2", count: 5, media: "video", title: "Marketing & Social Video Content",
         body: "Engaging visual assets spanning AI video ads, product feature highlights, and high-converting social content. Produced leveraging Envato and Canva for seamless execution, motion graphics, and rich visuals.",
         images: [
-          "uploads/Ai-ad.mp4",
-          "uploads/SHFE-x-JPX-RSS3-Futures.mp4",
-          "uploads/Helixtap-Showcase.mp4",
+          "https://drive.google.com/file/d/1XLveUDg6F7V2IIpdXOtYTCXmFrciQYpp/preview",
+          "https://drive.google.com/file/d/1iXV9uID6xqlF4LpBSS5ZtF90umEAE6kf/preview",
+          "https://drive.google.com/file/d/1LBL6j055RReMUqMrmoWt2h5GvDIGipD1/preview",
           "https://drive.google.com/file/d/18Qfkdsz8Q6rR9JSmxpr3lDWxiTDLxZBd/preview",
-          "uploads/SK-App-Showcase.mp4"
+          "https://drive.google.com/file/d/1pcyhdikuLRXm5C_oHrTY0CCxMiDdRh6_/preview"
         ] },
 
         { kind: "carousel", cid: "bl3", count: 10, title: "Event Visuals",
