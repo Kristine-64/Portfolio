@@ -493,13 +493,21 @@ class Component extends DCLogic {
     }
     const len = r.count;
     const idx = this.state.slides[r.cid] || 0;
+    const currentSrc = r.images ? r.images[idx] : "";
+    const isVideo = r.media === "video";
+    const isDriveVideo = isVideo && currentSrc.includes("drive.google.com");
     return {
       ...r,
       dir,
-      isVideo: false,
+      isVideo: isVideo && !isDriveVideo,
+      isEmbed: isDriveVideo,
       isImage: false,
       isCarousel: true,
-      currentSrc: r.images ? r.images[idx] : "",
+      currentSrc,
+      isVideoCarousel: isVideo,
+      isDriveVideo,
+      isPlayableVideo: isVideo && !isDriveVideo,
+      isImageCarousel: !isVideo,
       slideLabel: `carousel slot ${idx + 1} — drop image here (add as many as you like)`,
       counter: `${idx + 1} / ${len} images`,
       prev: () => this.step(r.cid, -1, len),
