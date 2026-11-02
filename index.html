@@ -327,9 +327,9 @@
   <sc-if value="{{ showFooter }}" hint-placeholder-val="{{ false }}">
   <footer style="background: #170d21; padding: 40px clamp(20px, 5vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
     <span style="font-family: Montserrat, Helvetica, sans-serif; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;">Kristine</span>
-    <div style="display: flex; gap: 26px; font-size: 13px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 26px; font-size: 13px; min-width: 0; max-width: 100%;">
       <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
-        <button onClick="{{ n.go }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: Karla, sans-serif; font-size: 13px; color: #a992bd;" style-hover="color: #ffd694;">{{ n.label }}</button>
+        <button onClick="{{ n.go }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: Karla, sans-serif; font-size: 13px; color: #a992bd; white-space: nowrap;" style-hover="color: #ffd694;">{{ n.label }}</button>
       </sc-for>
     </div>
     <div style="font-size: 13px; color: #7f6a94;">© 2026 Kristine.</div>
@@ -685,6 +685,13 @@ class Component extends DCLogic {
         body: "Prototyped data visualization features in Figma for data.helixtap.com (now smartkarma.com/helixtap) and independently maintained web pages using WordPress. data.helixtap early version figma ",
         link: "https://www.figma.com/proto/xKE7PZV0OamWaWfLOPAnvE/Helixtap-Data?node-id=2663-7901&p=f&viewport=181%2C98%2C0.02&t=zCawejVgrY7oKIMC-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2663%3A7901&show-proto-sidebar=1&page-id=277%3A4110" },
 
+        { kind: "carousel", cid: "ai1", count: 2, media: "video", title: "AI-Powered Creative Production",
+        body: "Work created with generative AI tools, from AI video ads to product demo videos. AI speeds up ideation and production, while my own art direction, editing and storytelling shape the final result.",
+        images: [
+          "https://drive.google.com/file/d/1XLveUDg6F7V2IIpdXOtYTCXmFrciQYpp/preview",
+          "uploads/smartscript-demo-v2.mp4"
+        ] },
+
         { kind: "carousel", cid: "bl1", count: 8, title: "Social & Event Graphic Design",
         body: "A curated selection of digital and print marketing collateral created for festivals and events using Figma and Canva, combining bold visual concepts with clear campaign messaging across multi-platform layouts.",
         images: [
@@ -698,10 +705,9 @@ class Component extends DCLogic {
           "uploads/graphic4.webp"
         ] },
 
-        { kind: "carousel", cid: "bl2", count: 5, media: "video", title: "Marketing & Social Video Content",
-        body: "Engaging visual assets spanning AI video ads, product feature highlights, and high-converting social content. Produced leveraging Envato and Canva for seamless execution, motion graphics, and rich visuals.",
+        { kind: "carousel", cid: "bl2", count: 4, media: "video", title: "Marketing & Social Video Content",
+        body: "Engaging visual assets spanning product feature highlights and high-converting social content. Produced leveraging Envato and Canva for seamless execution, motion graphics, and rich visuals.",
         images: [
-          "https://drive.google.com/file/d/1XLveUDg6F7V2IIpdXOtYTCXmFrciQYpp/preview",
           "https://drive.google.com/file/d/1iXV9uID6xqlF4LpBSS5ZtF90umEAE6kf/preview",
           "https://drive.google.com/file/d/1LBL6j055RReMUqMrmoWt2h5GvDIGipD1/preview",
           "https://drive.google.com/file/d/18Qfkdsz8Q6rR9JSmxpr3lDWxiTDLxZBd/preview",
@@ -725,7 +731,7 @@ class Component extends DCLogic {
        }
 
       ].map((r, i) => {
-        const built = r.kind === "text" ? { ...r, dir: i % 2 === 0 ? "row" : "row-reverse" } : this.buildRow(r, i);
+        const built = r.kind === "text" ? { ...r, dir: i % 2 === 0 ? "row" : "row-reverse" } : this.buildRow(r, i + 1);
         const isVideo = r.media === "video";
         return {
           ...built,
